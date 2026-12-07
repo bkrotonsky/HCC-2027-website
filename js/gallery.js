@@ -37,7 +37,7 @@
   var CAPSTONE = [
     {
       title: 'AutoCAD - New Croton Reservoir Dam',
-      excerpt: 'AutoCAD drawings of the New Croton Reservoir Dam.',
+      excerpt: 'AutoCAD drawing representations of our current top site, New Croton Reservoir Dam in New York.',
       pdf: 'capstone-pdfs/autocad-new-croton-reservoir-dam.pdf',
       images: [
         'images/capstone/autocad-new-croton-reservoir-dam-1.jpg',
@@ -46,7 +46,7 @@
     },
     {
       title: 'Prototype 1 - Hydropower Workshop',
-      excerpt: 'Our first prototype, built for the Hydropower Workshop.',
+      excerpt: 'One of our first two prototypes, designed as an interactive hydropower workshop for use in outreach with high schoolers like Ponderosa.',
       pdf: 'capstone-pdfs/prototype-1-hydropower-workshop.pdf',
       images: [
         'images/capstone/prototype-1-hydropower-workshop-1.jpg',
@@ -55,7 +55,7 @@
     },
     {
       title: 'Prototype 1 - Fish Passage Workshop',
-      excerpt: 'Our first prototype, built for the Fish Passage Workshop.',
+      excerpt: 'The other of the first two prototypes, designed as a controlled demonstration of fish passage technology.',
       pdf: 'capstone-pdfs/prototype-1-fish-passage-workshop.pdf',
       images: [
         'images/capstone/prototype-1-fish-passage-workshop-1.jpg',
@@ -68,21 +68,21 @@
     {
       date: '2026-10-24',
       title: 'Kickoff at NLR',
-      excerpt: 'Placeholder excerpt. Summarize this activity in a few sentences: what the team did, who was involved, and what comes next.',
+      excerpt: 'Interacting with professionals at NLR.',
       cover: 'images/gallery/nlr-kickoff.jpeg',
       alt: 'The HCC27 team at the NLR kickoff'
     },
     {
       date: '2026-10-19',
       title: 'Ponderosa High School Outreach',
-      excerpt: 'Placeholder excerpt. Summarize this activity in a few sentences: what the team did, who was involved, and what comes next.',
+      excerpt: 'Interacting with high school students, teaching them about hydropower.',
       cover: 'images/gallery/ponderosa-outreach.jpg',
       alt: 'Team at Ponderosa High School for a hydropower outreach activity'
     },
     {
       date: '2026-09-22',
       title: 'Power Your Future Career Expo (ASU)',
-      excerpt: 'Placeholder excerpt. Summarize this activity in a few sentences: what the team did, who was involved, and what comes next.',
+      excerpt: 'Interacting with hydropower professionals, to get initial advise on direction.',
       cover: 'images/gallery/asu-career-expo.jpeg',
       alt: 'The HCC27 team at the Power Your Future Career Expo at ASU'
     }
