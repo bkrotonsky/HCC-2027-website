@@ -39,10 +39,25 @@
   </div>
 </div>
 
-<hr class="hr" style="margin-bottom: 64px;" />
+<hr class="hr" />
 
-<!-- Posts are rendered from the list in js/gallery.js -->
-<div class="gallery-wrap" id="gallery-feed"></div>
+<!-- Tabs. Link straight to one with gallery.html#capstone or gallery.html#competition -->
+<div class="tabs-wrap">
+  <div class="tab-bar" role="tablist" data-tabs>
+    <button type="button" class="tab-btn" role="tab" data-tab-btn="capstone">Capstone</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-btn="competition">Competition</button>
+  </div>
+</div>
+
+<!-- Capstone tab: built from the CAPSTONE list in js/gallery.js -->
+<div class="tab-panel" role="tabpanel" data-tab-panel="capstone">
+  <div class="capstone-wrap" id="capstone-feed"></div>
+</div>
+
+<!-- Competition tab: posts are rendered from the POSTS list in js/gallery.js -->
+<div class="tab-panel" role="tabpanel" data-tab-panel="competition">
+  <div class="gallery-wrap" id="gallery-feed"></div>
+</div>
 
 <footer>
   <span class="footer-logo">NAU<span>.</span>HCC27</span>

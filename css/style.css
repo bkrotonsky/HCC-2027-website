@@ -1124,3 +1124,163 @@ body.docs-unlocked .admin-dock { display: flex; }
   .post-cover { clip-path: none; transition: none; }
   .post-cover img { top: 0; height: 100%; transform: none !important; }
 }
+
+/* ================================================================
+   TABS (Gallery + Documents pages)
+   ================================================================ */
+.tabs-wrap { max-width: 1180px; margin: 0 auto; padding: 0 52px; }
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin: 36px 0 52px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.tab-btn {
+  position: relative;
+  flex-shrink: 0;
+  padding: 14px 24px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.4s var(--ease);
+}
+.tab-btn:hover { color: var(--blue); }
+.tab-btn[aria-selected="true"] { color: var(--blue); }
+.tab-btn[aria-selected="true"]::after { transform: scaleX(1); }
+.tab-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; border-radius: 6px; }
+.tab-panel[hidden] { display: none; }
+
+/* anchors (Team <-> Documents links) land below the fixed nav */
+.team-card, .person-row, .doc-group { scroll-margin-top: calc(var(--nav-h) + 24px); }
+
+/* ================================================================
+   GALLERY - CAPSTONE TAB
+   ================================================================ */
+.capstone-wrap { max-width: 1180px; margin: 0 auto; padding: 0 52px 110px; }
+.cap-item + .cap-item { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--border); }
+.cap-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.cap-text { max-width: 62ch; }
+.cap-num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+}
+.cap-num::before { content: ''; width: 22px; height: 2px; background: var(--gold); }
+.cap-item h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.cap-item p { color: var(--muted); line-height: 1.8; }
+.cap-pdf { flex-shrink: 0; }
+.cap-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cap-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 44px rgba(0, 36, 84, 0.12);
+}
+.cap-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ================================================================
+   TEAM PAGE - links on each card
+   ================================================================ */
+.team-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.team-docs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--blue);
+  background: var(--gold-tint);
+  border: 1px solid var(--gold);
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s var(--ease);
+}
+.team-docs:hover { background: var(--gold); }
+.team-docs svg { width: 14px; height: 14px; }
+.team-card:target { border-color: var(--gold); box-shadow: 0 16px 40px rgba(0,36,84,0.08); }
+
+/* ================================================================
+   DOCUMENTS PAGE - individual deliverables (semester > person > document)
+   ================================================================ */
+.tab-panel .doc-group:last-child { padding-bottom: 100px; }
+
+.person-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: start;
+  margin: 0 -20px;
+  padding: 26px 20px;
+  border-radius: 12px;
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.person-row + .person-row { border-top: 1px solid var(--border); border-top-left-radius: 0; border-top-right-radius: 0; }
+.person-side h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+.person-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--gold-deep);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, gap 0.3s var(--ease);
+}
+.person-link:hover { border-bottom-color: var(--gold-deep); gap: 9px; }
+.doc-list.person-docs { grid-template-columns: repeat(auto-fill, minmax(260px, 340px)); }
+.person-row.is-target { background: var(--gold-tint); box-shadow: inset 0 0 0 1px var(--gold); }
+
+/* document manager rows */
+.admin-field-label { flex: 1 1 220px; min-width: 160px; font-size: 0.85rem; line-height: 1.35; color: var(--ink); }
+.admin-field-slug[readonly] { color: var(--muted); background: #fff; cursor: text; }
+
+@media (max-width: 960px) {
+  .tabs-wrap { padding: 0 24px; }
+  .tab-bar { margin: 28px 0 36px; }
+  .capstone-wrap { padding: 0 24px 72px; }
+  .cap-photos { grid-template-columns: 1fr; }
+  .person-row { grid-template-columns: 1fr; gap: 14px; margin: 0; padding: 22px 0; }
+  .doc-list.person-docs { grid-template-columns: 1fr; }
+}
