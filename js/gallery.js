@@ -37,7 +37,7 @@
   var CAPSTONE = [
     {
       title: 'AutoCAD - New Croton Reservoir Dam',
-      excerpt: 'AutoCAD drawings of the New Croton Reservoir Dam. Open the PDF for the full drawing set.',
+      excerpt: 'AutoCAD drawings of the New Croton Reservoir Dam.',
       pdf: 'capstone-pdfs/autocad-new-croton-reservoir-dam.pdf',
       images: [
         'images/capstone/autocad-new-croton-reservoir-dam-1.jpg',
@@ -46,7 +46,7 @@
     },
     {
       title: 'Prototype 1 - Hydropower Workshop',
-      excerpt: 'Our first prototype, built for the Hydropower Workshop. Open the PDF for the full write-up.',
+      excerpt: 'Our first prototype, built for the Hydropower Workshop.',
       pdf: 'capstone-pdfs/prototype-1-hydropower-workshop.pdf',
       images: [
         'images/capstone/prototype-1-hydropower-workshop-1.jpg',
@@ -55,7 +55,7 @@
     },
     {
       title: 'Prototype 1 - Fish Passage Workshop',
-      excerpt: 'Our first prototype, built for the Fish Passage Workshop. Open the PDF for the full write-up.',
+      excerpt: 'Our first prototype, built for the Fish Passage Workshop.',
       pdf: 'capstone-pdfs/prototype-1-fish-passage-workshop.pdf',
       images: [
         'images/capstone/prototype-1-fish-passage-workshop-1.jpg',
@@ -98,7 +98,6 @@
   function pretty(d) { var p = parts(d); return MONTHS[p.m] + ' ' + p.d + ', ' + p.y; }
 
   /* ---------- Capstone tab ---------- */
-  var PDF_ICON = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
   var capFeed = document.getElementById('capstone-feed');
   if (capFeed) {
     capFeed.innerHTML = CAPSTONE.map(function (item, i) {
@@ -112,7 +111,6 @@
         '<h2>' + esc(item.title) + '</h2>' +
         '<p>' + esc(item.excerpt) + '</p>' +
         '</div>' +
-        '<a class="btn btn-gold cap-pdf" href="' + esc(item.pdf) + '" target="_blank" rel="noopener">View PDF ' + PDF_ICON + '</a>' +
         '</div>' +
         '<div class="cap-photos">' + pics + '</div>' +
         '</article>';

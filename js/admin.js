@@ -178,17 +178,54 @@
     return null;
   }
 
-  /* PDF page-1 thumbnails (only generated after unlock, only for the open tab) */
+  /* PDF page-1 previews (generated for the open tab; shown blurred behind the lock until an admin unlocks) */
   var THUMB_CACHE = {};
-  function pdfJsAvailable() { return typeof window.pdfjsLib !== 'undefined'; }
-  if (pdfJsAvailable()) {
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var pdfJsLoading = null;
+
+  function getPdfJs() {
+    var lib = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
+    if (lib && lib.GlobalWorkerOptions && !lib.GlobalWorkerOptions.workerSrc) {
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    }
+    return lib || null;
   }
+  /* uses the pdf.js already on the page, or loads it itself if it is missing */
+  function loadPdfJs() {
+    var lib = getPdfJs();
+    if (lib) return Promise.resolve(lib);
+    if (!pdfJsLoading) {
+      pdfJsLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = PDFJS_SRC;
+        s.onload = function () {
+          var l = getPdfJs();
+          if (l) resolve(l); else { pdfJsLoading = null; reject(new Error('pdf.js loaded but is unusable')); }
+        };
+        s.onerror = function () { pdfJsLoading = null; reject(new Error('could not load pdf.js from cdnjs.cloudflare.com')); };
+        document.head.appendChild(s);
+      });
+    }
+    return pdfJsLoading;
+  }
+  function openPdf(lib, path) {
+    return fetch(path, { credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res.ok) { var err = new Error('HTTP ' + res.status + ' for ' + path); err.http = true; throw err; }
+        return res.arrayBuffer();
+      })
+      .then(function (buf) { return lib.getDocument({ data: buf }).promise; })
+      .catch(function (err) {
+        if (err && err.http) throw err;
+        return lib.getDocument(path).promise; /* fallback: let pdf.js fetch it */
+      });
+  }
+  /* resolves to { url } on success or { error } on failure */
   function generatePdfThumbnail(path) {
     if (THUMB_CACHE[path]) return THUMB_CACHE[path];
-    if (!pdfJsAvailable() || !/\.pdf($|[?#])/i.test(path)) return Promise.resolve(null);
-    var promise = window.pdfjsLib.getDocument(path).promise
+    var promise = loadPdfJs()
+      .then(function (lib) { return openPdf(lib, path); })
       .then(function (pdf) { return pdf.getPage(1); })
       .then(function (page) {
         var base = page.getViewport({ scale: 1 });
@@ -197,25 +234,43 @@
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise
-          .then(function () { return canvas.toDataURL('image/jpeg', 0.85); });
+          .then(function () { return { url: canvas.toDataURL('image/jpeg', 0.85) }; });
       })
-      .catch(function () { return null; });
+      .catch(function (err) {
+        delete THUMB_CACHE[path]; /* allow a retry on the next tab switch */
+        if (window.console) console.warn('Preview failed for ' + path + ':', err);
+        return { error: (err && err.message) || String(err), http: !!(err && err.http) };
+      });
     THUMB_CACHE[path] = promise;
     return promise;
   }
+  /* last resort when pdf.js cannot render: let the browser's own PDF viewer draw page 1 */
+  function embedPreview(el, doc) {
+    var src = serverPathOf(doc) + '#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+    el.innerHTML = '<iframe class="doc-preview-frame" src="' + escapeHTML(src) + '" title="' +
+      escapeHTML(doc.name) + ' page 1 preview" tabindex="-1" loading="lazy"></iframe>';
+  }
   function attachThumbnail(doc) {
-    generatePdfThumbnail(serverPathOf(doc)).then(function (dataUrl) {
-      if (!dataUrl || !isUnlocked()) return;
+    generatePdfThumbnail(serverPathOf(doc)).then(function (r) {
       document.querySelectorAll('.doc-preview[data-preview-id="' + doc.id + '"]').forEach(function (el) {
-        el.innerHTML = '<img src="' + dataUrl + '" alt="' + escapeHTML(doc.name) + ' page 1 preview" loading="lazy" />';
+        if (r.url) {
+          el.innerHTML = '<img src="' + r.url + '" alt="' + escapeHTML(doc.name) + ' page 1 preview" />';
+        } else if (!r.http) {
+          embedPreview(el, doc);
+        } else if (isUnlocked()) {
+          var ph = el.querySelector('.doc-preview-placeholder');
+          if (ph && !ph.querySelector('.doc-preview-note')) {
+            ph.insertAdjacentHTML('beforeend', '<span class="doc-preview-note">Preview unavailable: ' + escapeHTML(r.error) + '</span>');
+          }
+        }
       });
     });
   }
-  /* Only cards that are on screen (i.e. in the open tab) get a thumbnail */
+  /* Only cards that are on screen (i.e. in the open tab) get a preview */
   function attachVisibleThumbnails() {
-    if (!isUnlocked()) return;
     document.querySelectorAll('.doc-card').forEach(function (card) {
       if (card.offsetParent === null) return;
+      if (card.querySelector('.doc-preview img')) return;
       var doc = docById(card.getAttribute('data-field-id'));
       if (doc) attachThumbnail(doc);
     });
@@ -512,5 +567,6 @@
     document.dispatchEvent(new Event('hcc:rendered'));
   });
   document.addEventListener('hcc:tab', attachVisibleThumbnails);
+  window.addEventListener('load', attachVisibleThumbnails);
   window.addEventListener('hashchange', highlightPerson);
 })();
