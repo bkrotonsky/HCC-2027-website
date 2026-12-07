@@ -46,7 +46,7 @@
     },
     {
       title: 'Prototype 1 - Hydropower Workshop',
-      excerpt: 'One of our first two prototypes, designed as an interactive hydropower workshop for use in outreach with high schoolers like Ponderosa.',
+      excerpt: 'One of our first two prototypes, designed as an interactive hydropower workshop for use in outreach with high schoolers like at Ponderosa High School.',
       pdf: 'capstone-pdfs/prototype-1-hydropower-workshop.pdf',
       images: [
         'images/capstone/prototype-1-hydropower-workshop-1.jpg',
@@ -90,9 +90,9 @@
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+	return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    	return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  	});
   }
   function parts(d) { var p = String(d).split('-'); return { y: +p[0], m: +p[1] - 1, d: +(p[2] || 1) }; }
   function pretty(d) { var p = parts(d); return MONTHS[p.m] + ' ' + p.d + ', ' + p.y; }

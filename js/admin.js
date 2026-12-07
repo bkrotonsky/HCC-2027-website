@@ -47,7 +47,7 @@
     { id: 'zachery-johnson', name: 'Zachery Johnson' },
     { id: 'ben-krotonsky',   name: 'Ben Krotonsky' },
     { id: 'tyler-loggins',   name: 'Tyler Loggins' },
-    { id: 'zach-mills',      name: 'Zach Mills' },
+    { id: 'zach-mills',      name: 'Zachary Mills' },
     { id: 'robert-wanek',    name: 'Robert Wanek' }
   ];
 
@@ -60,9 +60,9 @@
         { name: 'Presentation 2', desc: 'Concept selection and concept generation for site selection.' },
         { name: 'Report 1', desc: 'Project background and the different aspects of site selection.' },
         { name: 'Presentation 3', desc: 'A deeper look at site selection and the final site choice.' },
-        { name: '1st Prototype Demo', desc: 'A first prototype of the dam structure to understand how placement will work.' },
-        { name: '2nd Prototype Demo', desc: 'A makeshift turbine prototype to understand its structure and implementation.' },
-        { name: 'Report 2', desc: 'A detailed analysis of the chosen site.' },
+        { name: '1st Prototype Demo', desc: 'Our first prototypes to teach students about hydropower concepts.' },
+        { name: '2nd Prototype Demo', desc: 'Reports on environmental considerations and water rights for hydropower' },
+        { name: 'Report 2', desc: 'An expanded analysis of the chosen site.' },
         { name: 'Final CAD', desc: 'The final CAD models and drawings for our design.' },
         { name: 'Final BOM', desc: 'The final bill of materials for our build.' }
       ]
